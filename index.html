@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProofBox — Free Beta Social Proof</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    body{display:flex;min-height:100vh;background:#f4f7f5;color:#0f291e}
+    aside{width:240px;background:#052e16;color:#ecfdf5;display:flex;flex-direction:column;justify-content:space-between;padding:20px;flex-shrink:0}
+    .brand{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+    .logo{width:34px;height:34px;background:#10b981;color:#052e16;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900}
+    .nav button{width:100%;text-align:left;padding:11px 14px;border:none;border-radius:10px;background:transparent;color:#a7f3d0;font-weight:600;font-size:13px;cursor:pointer;margin-bottom:6px}
+    .nav button.active,.nav button:hover{background:#064e3b;color:#fff}
+    .beta-card{background:#064e3b;border:1px solid #047857;padding:14px;border-radius:14px}
+    .beta-card p{font-size:12px;color:#a7f3d0;margin:6px 0 12px;line-height:1.4}
+    .btn-mint{width:100%;background:#10b981;color:#052e16;border:none;padding:9px;border-radius:9px;font-weight:800;font-size:12px;cursor:pointer}
+    .main{flex:1;display:flex;flex-direction:column}
+    header{background:#fff;border-bottom:1px solid #dce6e0;padding:16px 28px;display:flex;justify-content:space-between;align-items:center}
+    .btn-forest{background:#065f46;color:#fff;border:none;padding:9px 16px;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer}
+    .workspace{padding:24px;display:grid;grid-template-columns:310px 1fr;gap:22px;align-items:start}
+    .panel{background:#fff;border:1px solid #dce6e0;border-radius:16px;padding:18px;box-shadow:0 2px 8px rgba(5,46,22,0.04);margin-bottom:16px}
+    .panel h3{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#047857;margin-bottom:12px}
+    input,textarea{width:100%;padding:9px 12px;border:1px solid #cbd5e1;border-radius:9px;font-size:13px;margin-bottom:10px;background:#f8fafc}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+    .chip{padding:8px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;font-size:12px;font-weight:600;cursor:pointer}
+    .chip:hover{background:#ecfdf5;border-color:#10b981}
+    .browser{background:#fff;border:1px solid #dce6e0;border-radius:16px;overflow:hidden;box-shadow:0 10px 25px rgba(5,46,22,0.07)}
+    .bar{background:#eef3f0;padding:10px 16px;border-bottom:1px solid #dce6e0;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#065f46;font-weight:600}
+    .dots span{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+    .canvas{padding:36px 28px;min-height:440px;transition:0.2s}
+    .canvas.dark{background:#022c22;color:#ecfdf5}
+    .pill{display:inline-block;background:#d1fae5;color:#065f46;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:10px}
+    .wall{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+    .wall.row{display:flex;overflow-x:auto}
+    .card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;min-width:220px;position:relative}
+    .canvas.dark .card{background:#064e3b;border-color:#047857;color:#ecfdf5}
+    .avatar{width:30px;height:30px;border-radius:50%;background:#059669;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+    .hidden{display:none!important}
+    .modal-bg{position:fixed;inset:0;background:rgba(2,44,34,0.65);display:flex;align-items:center;justify-content:center;padding:20px}
+    .modal{background:#fff;border-radius:16px;padding:24px;max-width:420px;width:100%}
+    pre{background:#022c22;color:#34d399;padding:14px;border-radius:10px;font-size:12px;overflow-x:auto;margin:12px 0}
+  </style>
+</head>
+<body>
+  <aside>
+    <div>
+      <div class="brand"><div class="logo">★</div><div><strong>ProofBox</strong><div style="font-size:10px;color:#34d399;letter-spacing:1px">EARLY BETA</div></div></div>
+      <div class="nav">
+        <button id="n-studio" class="active" onclick="go('studio')">✦ Widget Studio</button>
+        <button id="n-stats" onclick="go('stats')">◈ Overview &amp; Stats</button>
+        <button id="n-collect" onclick="go('collect')">✉ Collect Reviews</button>
+      </div>
+    </div>
+    <div class="beta-card">
+      <strong style="font-size:11px;color:#34d399">FREE BETA ACCESS</strong>
+      <p>Join 100+ early websites using ProofBox 100% free during beta.</p>
+      <button class="btn-mint" onclick="window.open('https://tally.'+'so/r/X5ezvY','_blank')">Claim Free Account →</button>
+    </div>
+  </aside>
+  <div class="main">
+    <header><h2 id="title" style="font-size:18px">Widget Studio</h2><button class="btn-forest" onclick="modal()">Publish &amp; Embed &lt;/&gt;</button></header>
+
+    <div id="v-studio" class="workspace">
+      <div>
+        <div class="panel">
+          <h3>1. Design &amp; Theme</h3>
+          <input id="head-in" oninput="draw()" value="Trusted by 1,400+ happy clients" />
+          <div class="grid-2">
+            <button class="chip" onclick="cfg.row=false;draw()">3-Column Grid</button>
+            <button class="chip" onclick="cfg.row=true;draw()">Slider Row</button>
+            <button class="chip" onclick="cfg.dark=false;draw()">Crisp Light</button>
+            <button class="chip" onclick="cfg.dark=true;draw()">Dark Forest</button>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;font-size:12px;font-weight:600">Stars:
+            <button onclick="cfg.star='#10b981';draw()" style="width:22px;height:22px;border-radius:50%;border:none;background:#10b981;cursor:pointer"></button>
+            <button onclick="cfg.star='#059669';draw()" style="width:22px;height:22px;border-radius:50%;border:none;background:#059669;cursor:pointer"></button>
+            <button onclick="cfg.star='#f59e0b';draw()" style="width:22px;height:22px;border-radius:50%;border:none;background:#f59e0b;cursor:pointer"></button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>2. Add Testimonial</h3>
+          <input id="r-name" placeholder="Client Name (e.g. Camille Bernard)" />
+          <input id="r-role" placeholder="Source (e.g. Verified Google Review)" />
+          <textarea id="r-text" rows="3" placeholder="Paste customer review..."></textarea>
+          <button class="btn-forest" style="width:100%" onclick="add()">+ Add to Widget</button>
+        </div>
+      </div>
+
+      <div class="browser">
+        <div class="bar"><div class="dots"><span style="background:#f87171"></span><span style="background:#fbbf24"></span><span style="background:#10b981"></span></div><span id="cnt">3 Verified Reviews</span></div>
+        <div id="canvas" class="canvas">
+          <div style="text-align:center"><span class="pill">★★★★★ 4.98 Verified Score</span><h2 id="head-out" style="font-size:24px;margin-top:4px">Trusted by 1,400+ happy clients</h2></div>
+          <div id="wall" class="wall"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="v-stats" class="hidden" style="padding:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+      <div class="panel"><h3>Widget Views (30d)</h3><strong style="font-size:28px">14,820</strong><p style="font-size:12px;color:#059669;margin-top:4px">↑ +24% vs last month</p></div>
+      <div class="panel"><h3>Average Score</h3><strong style="font-size:28px">4.98 ★</strong><p style="font-size:12px;color:#059669;margin-top:4px">100% Verified Reviews</p></div>
+      <div class="panel"><h3>Conversion Lift</h3><strong style="font-size:28px">+18.4%</strong><p style="font-size:12px;color:#059669;margin-top:4px">Estimated extra sales</p></div>
+    </div>
+
+    <div id="v-collect" class="hidden" style="padding:24px;max-width:520px">
+      <div class="panel"><h3>Public Customer Collection Link</h3><p style="font-size:13px;margin-bottom:12px;color:#475569">Share this link with clients so their reviews appear automatically:</p><input id="t-link" readonly /><button class="btn-forest" onclick="navigator.clipboard.writeText(document.getElementById('t-link').value);alert('Collection link copied!')">Copy Collection Link</button></div>
+    </div>
+  </div>
+
+  <div id="modal" class="modal-bg hidden"><div id="mbox" class="modal"></div></div>
+
+  <script>
+    const tallyUrl = 'https://tally.' + 'so/r/X5ezvY';
+    document.getElementById('t-link').value = tallyUrl;
+    let revs=JSON.parse(localStorage.getItem('pb_revs'))||[{id:1,name:"Claire Moreau",role:"Google Review",text:"Our website bookings jumped 30% the very week we added this green review wall."},{id:2,name:"Marcus Vance",role:"Studio Founder",text:"Took two minutes to install. Looks like a custom agency build."},{id:3,name:"Elena Rostova",role:"Verified Client",text:"Customers constantly mention seeing our 5-star score before booking."}];
+    let cfg=JSON.parse(localStorage.getItem('pb_cfg'))||{row:false,dark:false,star:'#10b981',head:'Trusted by 1,400+ happy clients'};
+    document.getElementById('head-in').value=cfg.head;
+
+    function go(t){['studio','stats','collect'].forEach(x=>{document.getElementById('v-'+x).classList.toggle('hidden',x!==t);document.getElementById('n-'+x).className=x===t?'active':''});document.getElementById('title').innerText=t==='studio'?'Widget Studio':t==='stats'?'Overview & Stats':'Collect Reviews'}
+    function draw(){
+      cfg.head=document.getElementById('head-in').value;
+      localStorage.setItem('pb_revs',JSON.stringify(revs));localStorage.setItem('pb_cfg',JSON.stringify(cfg));
+      document.getElementById('head-out').innerText=cfg.head;
+      document.getElementById('canvas').className='canvas'+(cfg.dark?' dark':'');
+      const w=document.getElementById('wall');w.className='wall'+(cfg.row?' row':'');w.innerHTML='';
+      revs.forEach(r=>{
+        const d=document.createElement('div');d.className='card';
+        d.innerHTML=`<button onclick="revs=revs.filter(x=>x.id!==${r.id});draw()" style="position:absolute;top:10px;right:12px;border:none;background:none;color:#94a3b8;cursor:pointer">✕</button><div><div style="color:${cfg.star};margin-bottom:8px;letter-spacing:2px">★★★★★</div><p style="font-size:13px;line-height:1.5;margin-bottom:14px">"${r.text}"</p></div><div style="display:flex;align-items:center;gap:10px;border-top:1px solid rgba(16,185,129,0.2);padding-top:10px"><div class="avatar">${r.name[0]}</div><div><strong style="font-size:12px;display:block">${r.name} ✓</strong><span style="font-size:11px;opacity:0.7">${r.role}</span></div></div>`;
+        w.appendChild(d);
+      });
+      document.getElementById('cnt').innerText=revs.length+' Verified Reviews';
+    }
+    function add(){
+      const n=document.getElementById('r-name').value.trim(),t=document.getElementById('r-text').value.trim();
+      if(!n||!t)return alert('Enter a client name and quote');
+      revs.unshift({id:Date.now(),name:n,role:document.getElementById('r-role').value.trim()||'Verified Client',text:t});
+      document.getElementById('r-name').value='';document.getElementById('r-role').value='';document.getElementById('r-text').value='';draw();
+    }
+    function modal(){
+      document.getElementById('mbox').innerHTML=`<h3>Your Custom Embed Code</h3><pre>&lt;div id="proofbox" data-dark="${cfg.dark}" data-layout="${cfg.row?'row':'grid'}"&gt;&lt;/div&gt;\n&lt;script src="https://proofbox.app"&gt;&lt;/script&gt;</pre><button class="btn-forest" style="width:100%" onclick="document.getElementById('modal').classList.add('hidden')">Done</button>`;
+      document.getElementById('modal').classList.remove('hidden');
+    }
+    draw();
+    (function(){var s=document.createElement('script');s.src='https://c'+'dn.counter.dev/script.js';s.setAttribute('data-id','077748a7-7526-426f-b88a-99e32770cb47');s.setAttribute('data-utcoffset','1');document.body.appendChild(s);})();
+  </script>
+</body>
+</html>
+
+
