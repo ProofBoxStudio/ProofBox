@@ -38,7 +38,7 @@
     .hidden{display:none!important}
     .modal-bg{position:fixed;inset:0;background:rgba(2,44,34,0.65);display:flex;align-items:center;justify-content:center;padding:20px}
     .modal{background:#fff;border-radius:16px;padding:24px;max-width:420px;width:100%}
-    pre{background:#022c22;color:#34d399;padding:14px;border-radius:10px;font-size:12px;overflow-x:auto;margin:12px 0}
+    .embed-code{height:260px;background:#022c22;color:#34d399;padding:14px;border-radius:10px;font-size:12px;margin:12px 0;font-family:monospace}
   </style>
 </head>
 <body>
@@ -87,10 +87,11 @@
       </div>
 
       <div class="browser">
-        <div class="bar"><div class="dots"><span style="background:#f87171"></span><span style="background:#fbbf24"></span><span style="background:#10b981"></span></div><span id="cnt">3 Verified Reviews</span></div>
+        <div class="bar"><div class="dots"><span style="background:#f87171"></span><span style="background:#fbbf24"></span><span style="background:#10b981"></span></div><span>LIVE WIDGET PREVIEW • <span id="cnt">3 Verified Reviews</span></span></div>
         <div id="canvas" class="canvas">
           <div style="text-align:center"><span class="pill">★★★★★ 4.98 Verified Score</span><h2 id="head-out" style="font-size:24px;margin-top:4px">Trusted by 1,400+ happy clients</h2></div>
           <div id="wall" class="wall"></div>
+          <div style="text-align:center;margin-top:18px;font-size:11px;opacity:0.7">★ Verified by ProofBox</div>
         </div>
       </div>
     </div>
@@ -136,8 +137,43 @@
       document.getElementById('r-name').value='';document.getElementById('r-role').value='';document.getElementById('r-text').value='';draw();
     }
     function modal(){
-      document.getElementById('mbox').innerHTML=`<h3>Your Custom Embed Code</h3><pre>&lt;div id="proofbox" data-dark="${cfg.dark}" data-layout="${cfg.row?'row':'grid'}"&gt;&lt;/div&gt;\n&lt;script src="https://proofbox.app"&gt;&lt;/script&gt;</pre><button class="btn-forest" style="width:100%" onclick="document.getElementById('modal').classList.add('hidden')">Done</button>`;
+      const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+      const starColors=['#10b981','#059669','#f59e0b'];
+      const star=starColors.includes(cfg.star)?cfg.star:'#10b981';
+      const dark=cfg.dark===true;
+      const layout=cfg.row===true?'row':'grid';
+      const cards=revs.map(r=>`<article class="proofbox-card"><div><div class="proofbox-stars">★★★★★</div><p class="proofbox-review">"${escapeHtml(r.text)}"</p></div><div class="proofbox-reviewer"><span class="proofbox-avatar">${escapeHtml(String(r.name).charAt(0))}</span><div><strong>${escapeHtml(r.name)} ✓</strong><span>${escapeHtml(r.role)}</span></div></div></article>`).join('');
+      const embed=`<style>
+.proofbox-widget{--proofbox-star:${star};box-sizing:border-box;padding:28px;background:${dark?'#022c22':'#ffffff'};color:${dark?'#ecfdf5':'#0f172a'};font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.proofbox-widget *{box-sizing:border-box}
+.proofbox-heading{text-align:center;margin-bottom:24px}
+.proofbox-score{display:inline-block;padding:5px 12px;border-radius:20px;background:${dark?'#064e3b':'#d1fae5'};color:${dark?'#a7f3d0':'#065f46'};font-size:12px;font-weight:700}
+.proofbox-heading h2{margin:8px 0 0;font-size:24px}
+.proofbox-reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.proofbox-reviews-row{display:flex;overflow-x:auto}
+.proofbox-card{min-width:220px;padding:18px;border:1px solid ${dark?'#047857':'#e2e8f0'};border-radius:14px;background:${dark?'#064e3b':'#f8fafc'};display:flex;flex-direction:column;justify-content:space-between}
+.proofbox-stars{margin-bottom:8px;color:var(--proofbox-star);letter-spacing:2px}
+.proofbox-review{margin:0 0 14px;font-size:13px;line-height:1.5}
+.proofbox-reviewer{display:flex;align-items:center;gap:10px;padding-top:10px;border-top:1px solid rgba(16,185,129,.2)}
+.proofbox-avatar{width:30px;height:30px;flex:none;border-radius:50%;background:#059669;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.proofbox-reviewer strong,.proofbox-reviewer span{display:block;font-size:12px}
+.proofbox-reviewer span{margin-top:3px;font-size:11px;opacity:.7}
+.proofbox-attribution{text-align:center;margin-top:18px;font-size:11px;opacity:.7}
+@media(max-width:700px){.proofbox-reviews:not(.proofbox-reviews-row){grid-template-columns:1fr}}
+</style>
+<section class="proofbox-widget${dark?' proofbox-dark':''}">
+  <header class="proofbox-heading"><span class="proofbox-score">★★★★★ 4.98 Verified Score</span><h2>${escapeHtml(cfg.head)}</h2></header>
+  <div class="proofbox-reviews${layout==='row'?' proofbox-reviews-row':''}">
+${cards}
+  </div>
+  <div class="proofbox-attribution">★ Verified by ProofBox</div>
+</section>`;
+      document.getElementById('mbox').innerHTML=`<h3>Your Custom Embed Code</h3><textarea id="embed-code" class="embed-code" aria-label="Custom embed code" readonly></textarea><button class="btn-forest" style="width:100%;margin-bottom:8px" onclick="copyEmbed()">Copy Embed Code</button><button class="chip" style="width:100%" onclick="document.getElementById('modal').classList.add('hidden')">Done</button>`;
+      document.getElementById('embed-code').value=embed;
       document.getElementById('modal').classList.remove('hidden');
+    }
+    function copyEmbed(){
+      navigator.clipboard.writeText(document.getElementById('embed-code').value).then(()=>alert('Embed code copied!')).catch(()=>alert('Unable to copy embed code. Please select and copy it manually.'));
     }
     draw();
     (function(){var s=document.createElement('script');s.src='https://c'+'dn.counter.dev/script.js';s.setAttribute('data-id','077748a7-7526-426f-b88a-99e32770cb47');s.setAttribute('data-utcoffset','1');document.body.appendChild(s);})();
